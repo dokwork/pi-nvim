@@ -181,6 +181,14 @@ test("processes a received response before failing other requests on graceful sh
     assert.deepEqual(await result, []);
 });
 
+test("fully closes the socket after ending the writable side", async () => {
+    const socket = await connect(() => ({}));
+    const peerEnded = new Promise<void>((resolve) => socket.once("end", resolve));
+    await socket.protocol.close();
+    await peerEnded;
+    await assert.rejects(socket.protocol.request({ type: "list_buffers" }), /closed/i);
+});
+
 test("rejects pending outbound requests when the connection closes", async () => {
     const socket = await connect(() => ({}));
     const responses = readLines(socket, 1);

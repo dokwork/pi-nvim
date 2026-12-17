@@ -91,7 +91,12 @@ export function connectProtocolSocket({
                 close: () => {
                     closed = true;
                     failRequests(requests, new Error("Protocol socket closed"));
-                    return new Promise<void>((done) => socket.end(done));
+                    return new Promise<void>((done) =>
+                        socket.end(() => {
+                            socket.destroy();
+                            done();
+                        }),
+                    );
                 },
                 request: (request) => {
                     try {
