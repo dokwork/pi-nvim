@@ -61,6 +61,9 @@ require("pi-nvim").setup({
     placement = placement,
     width = 60,
     height = 60,
+    provider = "anthropic",
+    model = "claude-sonnet-4",
+    thinking = "high",
 })
 
 if mode == "no-connect" then
@@ -231,6 +234,18 @@ else
     wait_for(function()
         return find_event("connected") ~= nil
     end, "fake Pi did not connect")
+    local started = find_event("started")
+    local args = started.args
+    local expected = { "--provider", "anthropic", "--model", "claude-sonnet-4", "--thinking", "high" }
+    local index = 1
+    for _, arg in ipairs(args) do
+        if arg == expected[index] then
+            index = index + 1
+        end
+    end
+    if index <= #expected then
+        fail("configured provider, model, or thinking arguments were not passed")
+    end
     if vim.api.nvim_get_current_win() == original_win then
         fail("Pi did not open its managed window")
     end

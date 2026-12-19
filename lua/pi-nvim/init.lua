@@ -4,6 +4,7 @@ local defaults = {
     window_name = "Pi",
     provider = nil,
     model = nil,
+    thinking = nil,
     placement = "tab",
     width = 50,
     height = 50,
@@ -69,9 +70,12 @@ local function argv()
             skip_value = true
         elseif state.config.model and arg == "--model" then
             skip_value = true
+        elseif state.config.thinking and arg == "--thinking" then
+            skip_value = true
         elseif
             not (state.config.provider and arg:match("^%-%-provider="))
             and not (state.config.model and arg:match("^%-%-model="))
+            and not (state.config.thinking and arg:match("^%-%-thinking="))
         then
             table.insert(filtered, arg)
         end
@@ -82,6 +86,9 @@ local function argv()
     end
     if state.config.model then
         vim.list_extend(args, { "--model", state.config.model })
+    end
+    if state.config.thinking then
+        vim.list_extend(args, { "--thinking", state.config.thinking })
     end
     vim.list_extend(args, { "--extension", extension })
     return args

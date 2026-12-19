@@ -65,6 +65,7 @@ require("pi-nvim").setup({
   height = 50,
   -- provider = "anthropic",
   -- model = "claude-sonnet-4",
+  -- thinking = "high",
 })
 ```
 
@@ -74,12 +75,13 @@ require("pi-nvim").setup({
 | `window_name`        | `"Pi"`  | Name assigned to the Pi terminal buffer.                                     |
 | `provider`           | unset   | Optional provider passed to Pi at startup. Requires `model`.                 |
 | `model`              | unset   | Optional model passed to Pi at startup. May be set without `provider`.       |
+| `thinking`           | unset   | Optional thinking level passed to Pi at startup.                              |
 | `placement`          | `"tab"` | Pi window placement: `"tab"`, `"horizontal"`, `"vertical"`, or `"float"`.    |
 | `width`              | `50`    | Width percentage for vertical splits and floating windows.                   |
 | `height`             | `50`    | Height percentage for horizontal splits and floating windows.                |
 | `connection_timeout` | `5000`  | Milliseconds to wait for the Pi extension to connect.                        |
 
-Provider and model settings apply only when starting Pi. If either is also included in `command`,
+Provider, model, and thinking settings apply only when starting Pi. If one is also included in `command`,
 the plugin omits that duplicate option when the corresponding setting is configured. Split
 dimensions are percentages of the window from which Pi is opened; floating-window dimensions are
 percentages of the editor.

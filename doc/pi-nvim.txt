@@ -55,6 +55,7 @@ are optional:
     height = 50,
     -- provider = "anthropic",
     -- model = "claude-sonnet-4",
+    -- thinking = "high",
   })
 
 Options:
@@ -66,6 +67,7 @@ Options:
                                   requires |model|.
   model               unset      Optional model passed to Pi at startup; may
                                   be set without |provider|.
+  thinking            unset      Optional thinking level passed to Pi at startup.
   placement           "tab"      Pi placement: "tab", "horizontal",
                                   "vertical", or "float".
   width               50         Width percentage for vertical splits and
@@ -74,7 +76,7 @@ Options:
                                   floating windows.
   connection_timeout  5000       Milliseconds to wait for the Pi extension.
 
-Provider and model apply only when starting Pi. If either option is also
+Provider, model, and thinking apply only when starting Pi. If an option is also
 included in `command`, the plugin omits that duplicate option when the
 corresponding setting is configured. Split dimensions are percentages of the
 window from which Pi is opened; floating-window dimensions are percentages of
